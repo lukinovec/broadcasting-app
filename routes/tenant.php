@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware;
+use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,6 +29,8 @@ Route::middleware([
     });
 
     Route::get('/broadcast', function () {
+        auth()->login(User::first() ?? User::factory()->create());
+
         event(new \App\Events\TestingEvent('broadcast route (tenant: ' . tenant('id') . ')'));
         return view('testing');
     });

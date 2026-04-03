@@ -1,7 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\Broadcast;
+use App\Models\User;
+use App\Models\Tenant;
 
-Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
-    return (int) $user->id === (int) $id;
-});
+tenant_channel('testing-channel', fn (User $user, Tenant $tenant) => true);

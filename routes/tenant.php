@@ -26,4 +26,9 @@ Route::middleware([
     Route::get('/', function () {
         return 'This is your multi-tenant application. The id of the current tenant is ' . tenant('id') . "\n";
     });
+
+    Route::get('/broadcast', function () {
+        event(new \App\Events\TestingEvent('broadcast route (tenant: ' . tenant('id') . ')'));
+        return view('testing');
+    });
 });

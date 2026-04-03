@@ -186,7 +186,7 @@ return [
         // Bootstrappers\UrlGeneratorBootstrapper::class,
         // Bootstrappers\MailConfigBootstrapper::class,
         // Bootstrappers\BroadcastingConfigBootstrapper::class,
-        // Bootstrappers\BroadcastChannelPrefixBootstrapper::class,
+        Bootstrappers\BroadcastChannelPrefixBootstrapper::class,
 
         // Integration bootstrappers
         // Bootstrappers\Integrations\FortifyRouteBootstrapper::class,

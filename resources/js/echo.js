@@ -12,3 +12,5 @@ window.Echo = new Echo({
     forceTLS: (import.meta.env.VITE_REVERB_SCHEME ?? 'https') === 'https',
     enabledTransports: ['ws', 'wss'],
 });
+
+window.Echo.private(window.tenantKey + '.testing-channel').listen('TestingEvent', e => console.log(e))

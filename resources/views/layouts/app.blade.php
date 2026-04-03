@@ -3,3 +3,7 @@
         {{ $slot }}
     </flux:main>
 </x-layouts::app.sidebar>
+
+<script>
+    window.tenantKey = {{ Js::from(tenant()?->getTenantKey()) }}
+</script>

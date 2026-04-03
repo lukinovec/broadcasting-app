@@ -93,3 +93,9 @@
         @fluxScripts
     </body>
 </html>
+
+<script>
+    window._broadcastingConfig = {
+        key: {{ Js::from(config('broadcasting.connections.reverb.key')) }},
+    }
+</script>

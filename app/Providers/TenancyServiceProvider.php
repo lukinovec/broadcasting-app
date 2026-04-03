@@ -15,6 +15,7 @@ use Illuminate\Support\ServiceProvider;
 use Stancl\Tenancy\Actions\CloneRoutesAsTenant;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Route;
+use Stancl\Tenancy\Overrides\TenancyBroadcastManager;
 
 /**
  * Tenancy for Laravel.
@@ -208,6 +209,8 @@ class TenancyServiceProvider extends ServiceProvider
         // Livewire::setUpdateRoute(function ($handle) {
         //     return Route::post('/livewire/update', $handle)->middleware(['web', 'universal', \Stancl\Tenancy\Tenancy::defaultMiddleware()]);
         // });
+
+        TenancyBroadcastManager::$tenantBroadcasters[] = 'reverb';
     }
 
     protected function bootEvents()

@@ -28,7 +28,7 @@ return [
      * Configuration for the models used by Tenancy.
      */
     'models' => [
-        'tenant' => Stancl\Tenancy\Database\Models\Tenant::class,
+        'tenant' => App\Models\Tenant::class,
         'domain' => Stancl\Tenancy\Database\Models\Domain::class,
         'impersonation_token' => Stancl\Tenancy\Database\Models\ImpersonationToken::class,
 
@@ -72,7 +72,7 @@ return [
          *
          * If you use multiple forms of identification, you can set this to the "main" approach you use.
          */
-        'default_middleware' => Middleware\InitializeTenancyByDomain::class,
+        'default_middleware' => Middleware\InitializeTenancyByDomainOrSubdomain::class,
 
         /**
          * All of the identification middleware used by the package.

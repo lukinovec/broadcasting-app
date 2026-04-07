@@ -192,7 +192,6 @@ return [
         // Integration bootstrappers
         // Bootstrappers\Integrations\FortifyRouteBootstrapper::class,
         // Bootstrappers\Integrations\ScoutPrefixBootstrapper::class,
-        FilamentTenancyBootstrapper::class,
 
         // Bootstrappers\PostgresRLSBootstrapper::class,
     ],

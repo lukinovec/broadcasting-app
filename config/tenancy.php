@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Bootstrappers\FilamentTenancyBootstrapper;
 use Stancl\Tenancy\Middleware;
 use Stancl\Tenancy\Resolvers;
 use Stancl\Tenancy\Bootstrappers;
@@ -191,6 +192,7 @@ return [
         // Integration bootstrappers
         // Bootstrappers\Integrations\FortifyRouteBootstrapper::class,
         // Bootstrappers\Integrations\ScoutPrefixBootstrapper::class,
+        FilamentTenancyBootstrapper::class,
 
         // Bootstrappers\PostgresRLSBootstrapper::class,
     ],

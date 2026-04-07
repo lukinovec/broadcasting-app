@@ -50,8 +50,8 @@ class TenantAdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                \Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain::class,
-                \Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains::class,
+                \Stancl\Tenancy\Middleware\InitializeTenancyByPath::class,
+                'clone',
                 \Stancl\Tenancy\Middleware\ScopeSessions::class
             ])
             ->authMiddleware([

@@ -20,13 +20,13 @@ use App\Models\User;
 
 Route::middleware([
     'web',
-    Middleware\InitializeTenancyByDomainOrSubdomain::class,
-    Middleware\PreventAccessFromUnwantedDomains::class,
+    Middleware\InitializeTenancyByPath::class,
+    // Middleware\PreventAccessFromUnwantedDomains::class,
     Middleware\ScopeSessions::class,
-])->group(function () {
+])->prefix('{tenant}')->name('tenant.')->group(function () {
     Route::get('/', function () {
         return 'This is your multi-tenant application. The id of the current tenant is ' . tenant('id') . "\n";
-    });
+    })->name('home');
 
     Route::get('/broadcast', function () {
         auth()->login(User::first() ?? User::factory()->create());

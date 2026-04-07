@@ -16,6 +16,7 @@ use Stancl\Tenancy\Actions\CloneRoutesAsTenant;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
+use Stancl\Tenancy\Overrides\TenancyUrlGenerator;
 
 /**
  * Tenancy for Laravel.
@@ -209,6 +210,8 @@ class TenancyServiceProvider extends ServiceProvider
         Livewire::setUpdateRoute(function ($handle) {
             return Route::post('/livewire/update', $handle)->middleware(['web', 'universal', \Stancl\Tenancy\Tenancy::defaultMiddleware()]);
         });
+
+        TenancyUrlGenerator::$prefixRouteNames = true;
     }
 
     protected function bootEvents()
@@ -233,7 +236,7 @@ class TenancyServiceProvider extends ServiceProvider
                     ->group(base_path('routes/tenant.php'));
             }
 
-            // $this->cloneRoutes();
+            $this->cloneRoutes();
         });
     }
 

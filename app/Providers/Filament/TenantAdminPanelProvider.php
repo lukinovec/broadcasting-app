@@ -65,15 +65,13 @@ class TenantAdminPanelProvider extends PanelProvider
     public function register(): void
     {
         // Query string identification
-        $tenantPresent = request(RequestDataTenantResolver::queryParameterName());
+        // $tenantPresent = request(RequestDataTenantResolver::queryParameterName());
 
         // Cookie identification
-        // $tenantPresent = request()->cookie(RequestDataTenantResolver::cookieName());
+        $tenantPresent = request()->cookie(RequestDataTenantResolver::cookieName());
 
         if ($tenantPresent) {
-            Filament::registerPanel(
-                fn (): Panel => $this->panel(TenantPanel::make()),
-            );
+            parent::register();
         }
     }
 }

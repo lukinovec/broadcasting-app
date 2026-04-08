@@ -62,14 +62,14 @@ class AdminPanelProvider extends PanelProvider
     public function register(): void
     {
         // Query string identification
-        $tenantQueryString = request(RequestDataTenantResolver::queryParameterName());
+        // $tenantQueryString = request(RequestDataTenantResolver::queryParameterName());
 
         // Cookie identification
-        // $tenantCookie = request()->cookie(RequestDataTenantResolver::cookieName());
+        $tenantCookie = request()->cookie(RequestDataTenantResolver::cookieName());
 
         // Choose one of the variables
         // based on your choice of identification method.
-        if (! $tenantQueryString) {
+        if (! $tenantCookie) {
             parent::register();
         }
     }

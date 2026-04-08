@@ -207,8 +207,6 @@ class TenancyServiceProvider extends ServiceProvider
         //     }
         // };
 
-        TenancyUrlGenerator::$passTenantParameterToRoutes = true;
-
         // // To make Livewire v3 work with Tenancy, make the update route universal.
         Livewire::setUpdateRoute(function ($handle) {
             return Route::post('/livewire/update', $handle)->middleware(['web', 'universal', InitializeTenancyByRequestData::class]);

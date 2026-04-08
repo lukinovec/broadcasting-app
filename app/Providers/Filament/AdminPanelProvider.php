@@ -18,6 +18,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Stancl\Tenancy\Resolvers\RequestDataTenantResolver;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -56,5 +57,20 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ]);
+    }
+
+    public function register(): void
+    {
+        // Query string identification
+        $tenantQueryString = request(RequestDataTenantResolver::queryParameterName());
+
+        // Cookie identification
+        // $tenantCookie = request()->cookie(RequestDataTenantResolver::cookieName());
+
+        // Choose one of the variables
+        // based on your choice of identification method.
+        if (! $tenantQueryString) {
+            parent::register();
+        }
     }
 }

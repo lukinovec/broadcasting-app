@@ -18,6 +18,10 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Stancl\Tenancy\Middleware\InitializeTenancyByRequestData;
+use Stancl\Tenancy\Resolvers\RequestDataTenantResolver;
+use Filament\Facades\Filament;
+use App\Filament\Tenant\Overrides\TenantPanel;
 
 class TenantAdminPanelProvider extends PanelProvider
 {
@@ -50,12 +54,26 @@ class TenantAdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                \Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain::class,
-                \Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains::class,
-                \Stancl\Tenancy\Middleware\ScopeSessions::class
+                InitializeTenancyByRequestData::class,
+                \Stancl\Tenancy\Middleware\ScopeSessions::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
             ]);
+    }
+
+    public function register(): void
+    {
+        // Query string identification
+        $tenantPresent = request(RequestDataTenantResolver::queryParameterName());
+
+        // Cookie identification
+        // $tenantPresent = request()->cookie(RequestDataTenantResolver::cookieName());
+
+        if ($tenantPresent) {
+            Filament::registerPanel(
+                fn (): Panel => $this->panel(TenantPanel::make()),
+            );
+        }
     }
 }

@@ -16,6 +16,8 @@ use Stancl\Tenancy\Actions\CloneRoutesAsTenant;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
+use Stancl\Tenancy\Middleware\InitializeTenancyByRequestData;
+use Stancl\Tenancy\Overrides\TenancyUrlGenerator;
 
 /**
  * Tenancy for Laravel.
@@ -205,9 +207,11 @@ class TenancyServiceProvider extends ServiceProvider
         //     }
         // };
 
+        TenancyUrlGenerator::$passTenantParameterToRoutes = true;
+
         // // To make Livewire v3 work with Tenancy, make the update route universal.
         Livewire::setUpdateRoute(function ($handle) {
-            return Route::post('/livewire/update', $handle)->middleware(['web', 'universal', \Stancl\Tenancy\Tenancy::defaultMiddleware()]);
+            return Route::post('/livewire/update', $handle)->middleware(['web', 'universal', InitializeTenancyByRequestData::class]);
         });
     }
 

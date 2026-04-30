@@ -72,7 +72,7 @@ return [
          *
          * If you use multiple forms of identification, you can set this to the "main" approach you use.
          */
-        'default_middleware' => Middleware\InitializeTenancyByDomainOrSubdomain::class,
+        'default_middleware' => Middleware\InitializeTenancyByPath::class,
 
         /**
          * All of the identification middleware used by the package.
@@ -183,7 +183,7 @@ return [
         // Configurable bootstrappers
         // Bootstrappers\TenantConfigBootstrapper::class,
         // Bootstrappers\RootUrlBootstrapper::class,
-        // Bootstrappers\UrlGeneratorBootstrapper::class,
+        Bootstrappers\UrlGeneratorBootstrapper::class,
         // Bootstrappers\MailConfigBootstrapper::class,
         // Bootstrappers\BroadcastingConfigBootstrapper::class,
         // Bootstrappers\BroadcastChannelPrefixBootstrapper::class,

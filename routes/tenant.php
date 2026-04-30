@@ -20,10 +20,11 @@ use App\Models\User;
 
 Route::middleware([
     'web',
-    Middleware\InitializeTenancyByDomainOrSubdomain::class,
-    Middleware\PreventAccessFromUnwantedDomains::class,
+    Middleware\InitializeTenancyByPath::class,
     Middleware\ScopeSessions::class,
-])->group(function () {
+])->prefix('{tenant}')->name('tenant.')->group(function () {
+    Route::view('/home', 'welcome')->name('home');
+
     Route::group([
         'namespace' => 'Laravel\Fortify\Http\Controllers',
         'domain' => config('fortify.domain', null),

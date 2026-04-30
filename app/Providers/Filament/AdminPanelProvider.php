@@ -21,6 +21,10 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains;
 use Stancl\Tenancy\Middleware\ScopeSessions;
+use Stancl\Tenancy\Middleware\InitializeTenancyByPath;
+use Filament\Facades\Filament;
+use App\Filament\Tenant\Overrides\TenantPanel;
+use Stancl\Tenancy\Resolvers\PathTenantResolver;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -44,6 +48,7 @@ class AdminPanelProvider extends PanelProvider
                 AccountWidget::class,
                 FilamentInfoWidget::class,
             ])
+            ->routeNamePrefix(PathTenantResolver::tenantRouteNamePrefix())
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -54,12 +59,19 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                InitializeTenancyByDomainOrSubdomain::class,
-                PreventAccessFromUnwantedDomains::class,
-                ScopeSessions::class
+                'clone',
+                InitializeTenancyByPath::class,
+                ScopeSessions::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
             ]);
+    }
+
+    public function register(): void
+    {
+        Filament::registerPanel(
+            fn (): Panel => $this->panel(TenantPanel::make())
+        );
     }
 }

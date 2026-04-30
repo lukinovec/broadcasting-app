@@ -18,9 +18,8 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain;
-use Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains;
 use Stancl\Tenancy\Middleware\ScopeSessions;
+use Stancl\Tenancy\Middleware\InitializeTenancyByRequestData;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -54,8 +53,7 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                InitializeTenancyByDomainOrSubdomain::class,
-                PreventAccessFromUnwantedDomains::class,
+                InitializeTenancyByRequestData::class,
                 ScopeSessions::class
             ])
             ->authMiddleware([

@@ -72,7 +72,7 @@ return [
          *
          * If you use multiple forms of identification, you can set this to the "main" approach you use.
          */
-        'default_middleware' => Middleware\InitializeTenancyByDomainOrSubdomain::class,
+        'default_middleware' => Middleware\InitializeTenancyByRequestData::class,
 
         /**
          * All of the identification middleware used by the package.

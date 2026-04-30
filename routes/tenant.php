@@ -20,8 +20,7 @@ use App\Models\User;
 
 Route::middleware([
     'web',
-    Middleware\InitializeTenancyByDomainOrSubdomain::class,
-    Middleware\PreventAccessFromUnwantedDomains::class,
+    Middleware\InitializeTenancyByRequestData::class,
     Middleware\ScopeSessions::class,
 ])->group(function () {
     Route::group([

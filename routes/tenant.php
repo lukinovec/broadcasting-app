@@ -24,6 +24,12 @@ Route::middleware([
     Middleware\PreventAccessFromUnwantedDomains::class,
     Middleware\ScopeSessions::class,
 ])->group(function () {
+    Route::group([
+        'namespace' => 'Laravel\Fortify\Http\Controllers',
+        'domain' => config('fortify.domain', null),
+        'prefix' => config('fortify.prefix'),
+    ], base_path('vendor/laravel/fortify/routes/routes.php'));
+
     Route::get('/', function () {
         return 'This is your multi-tenant application. The id of the current tenant is ' . tenant('id') . "\n";
     });
@@ -34,4 +40,10 @@ Route::middleware([
         event(new \App\Events\TestingEvent('broadcast route (tenant: ' . tenant('id') . ')'));
         return view('testing');
     });
+
+    Route::middleware(['auth', 'verified'])->group(function () {
+        Route::view('dashboard', 'dashboard')->name('dashboard');
+    });
+
+    require __DIR__.'/settings.php';
 });
